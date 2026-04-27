@@ -1,0 +1,46 @@
+pipeline:
+  defaults:
+    timezone: UTC
+    file_format: csv
+    delimiter: ","
+    null_values: ["", "null", "NULL", "N/A"]
+
+  target:
+    table: CURATED_SALES
+    merge_key: sale_id
+    incremental_column: sale_ts
+
+  data_quality:
+    required_columns:
+      - sale_id
+      - vendor
+      - sale_ts
+      - amount
+      - currency
+    amount_min: 0
+
+vendors:
+  vendor_a:
+    format: csv
+    delimiter: ","
+    schema_mapping:
+      sale_id: id
+      sale_ts: sold_at
+      amount: sale_amount
+      currency: currency
+      product_id: sku
+      customer_id: customer
+    defaults:
+      currency: USD
+
+  vendor_b:
+    format: json
+    schema_mapping:
+      sale_id: transaction_id
+      sale_ts: timestamp
+      amount: amount
+      currency: currency_code
+      product_id: product_id
+      customer_id: customer_id
+    defaults:
+      currency: USD

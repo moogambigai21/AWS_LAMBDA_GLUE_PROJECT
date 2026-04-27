@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+.mypy_cache/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+*.tfvars
+.crash.log
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.crash.log
+
+
+# Build and local data
+dist/
+build/
+.tmp/
+local_data/
